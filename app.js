@@ -1,5 +1,5 @@
 /* ConvocUNSS — génération des convocations PDF des compétitions UNSS (4 × A6 par page A4).
-   Intégration Mes Apps EPS (eps-core.js) : identifiant d'application « convocunss », mode « lignes ». */
+   Intégration MesAppsEPS Prof (eps-core.js) : identifiant d'application « convocunss », mode « lignes ». */
 (function(){
 'use strict';
 const APP='convocunss',KEY='convocunss_v1';
@@ -52,7 +52,7 @@ function renderLogos(){[['etab','pvEtab','ppEtab','Logo<br>établissement','Logo
 function renderList(){const L=$('liste');$('nb').textContent=S.eleves.length;
  if(!S.eleves.length){L.innerHTML='';renderPreview();return}
  L.innerHTML='<div class="el hd"><span>#</span><span>Nom</span><span>Prénom</span><span>Classe</span><span>Cat.</span><span></span></div>'+
- S.eleves.map((e,i)=>`<div class="el" data-i="${i}"><span class="n" title="${e.id?'Relié à Mes Apps EPS':''}" style="${e.id?'color:var(--ok)':''}">${i+1}</span>`+
+ S.eleves.map((e,i)=>`<div class="el" data-i="${i}"><span class="n" title="${e.id?'Relié à MesAppsEPS Prof':''}" style="${e.id?'color:var(--ok)':''}">${i+1}</span>`+
   `<input class="nom" data-k="nom" value="${esc(e.nom)}" placeholder="NOM" aria-label="Nom"><input data-k="prenom" value="${esc(e.prenom)}" placeholder="Prénom" aria-label="Prénom">`+
   `<input class="cl" data-k="classe" value="${esc(e.classe)}" placeholder="Classe" aria-label="Classe"><input class="ct" data-k="cat" value="${esc(e.cat)}" placeholder="Cat." aria-label="Catégorie">`+
   `<button class="x" data-x="${i}" aria-label="Retirer">✕</button></div>`).join('');
@@ -101,16 +101,16 @@ async function importUnss(file){if(!file)return;try{
  if(res.act){$('activite').value=res.act}
  await refreshEps();const n=addEleves(res.eleves,rep);
  const lk=S.eleves.filter(e=>e.id).length;
- toast(`${n} élève(s) importé(s)`+(S.epsOK&&S.eps.length?` · ${lk} relié(s) à Mes Apps EPS`:''));onForm()}
+ toast(`${n} élève(s) importé(s)`+(S.epsOK&&S.eps.length?` · ${lk} relié(s) à MesAppsEPS Prof`:''));onForm()}
  catch(e){console.error(e);toast(e.message||'Fichier illisible.',true)}}
 
-/* ---------- Mes Apps EPS ---------- */
+/* ---------- MesAppsEPS Prof ---------- */
 async function refreshEps(){try{S.eps=await EPS.all();S.epsOK=true}catch(e){S.eps=[];S.epsOK=false}renderEpsInfo()}
 function renderEpsInfo(){const el=$('epsInfo');
- if(!S.epsOK){el.textContent="⚠ Mes Apps EPS n'est pas accessible dans ce navigateur : utilisez l'export .xlsx.";return}
- if(!S.eps.length){el.innerHTML="Aucune liste d'élèves sur cet appareil. Importez d'abord votre fichier Pronote dans <b>Mes Apps EPS</b>, ou utilisez « Charger la liste ».";return}
+ if(!S.epsOK){el.textContent="⚠ MesAppsEPS Prof n'est pas accessible dans ce navigateur : utilisez l'export .xlsx.";return}
+ if(!S.eps.length){el.innerHTML="Aucune liste d'élèves sur cet appareil. Importez d'abord votre fichier Pronote dans <b>MesAppsEPS Prof</b>, ou utilisez « Charger la liste ».";return}
  const lk=S.eleves.filter(e=>e.id).length,cls=new Set(S.eps.map(e=>e.classe).filter(Boolean)).size;
- el.textContent=`✅ ${S.eps.length} élèves (${cls} classes) dans Mes Apps EPS · ${lk} / ${S.eleves.length} convoqué(s) relié(s).`}
+ el.textContent=`✅ ${S.eps.length} élèves (${cls} classes) dans MesAppsEPS Prof · ${lk} / ${S.eleves.length} convoqué(s) relié(s).`}
 function matchEps(e){if(!S.eps.length)return null;if(e.id&&S.eps.some(x=>x.id===e.id))return S.eps.find(x=>x.id===e.id);
  let c=S.eps.filter(x=>norm(x.nom)===norm(e.nom)&&norm(x.prenom)===norm(e.prenom));
  if(!c.length){const full=norm(e.nom+e.prenom);c=S.eps.filter(x=>norm(x.nom+x.prenom)===full||norm(x.prenom+x.nom)===full)}
@@ -118,21 +118,21 @@ function matchEps(e){if(!S.eps.length)return null;if(e.id&&S.eps.some(x=>x.id===
 function linkEps(){S.eleves.forEach(e=>{const m=matchEps(e);if(m){e.id=m.id;if(!e.classe&&m.classe)e.classe=m.classe}else delete e.id});renderEpsInfo()}
 function ligne(c){const l={Date:c.dateISO||todayISO(),'Activité':c.act||'',Lieu:c.lieu||'','Rendez-vous':rdvTxt(c)};if(c.retour)l['Retour']=c.retour;return l}
 async function saveEps(quiet){const c=cfg();if(!S.eleves.length){msg('msgE','Aucun élève dans la liste.');return null}
- await refreshEps();if(!S.epsOK||!S.eps.length){if(!quiet)msg('msgE',"⚠ Aucune liste d'élèves Mes Apps EPS sur cet appareil : rien n'a été enregistré.");return null}
+ await refreshEps();if(!S.epsOK||!S.eps.length){if(!quiet)msg('msgE',"⚠ Aucune liste d'élèves MesAppsEPS Prof sur cet appareil : rien n'a été enregistré.");return null}
  linkEps();let ok=0,ko=[];for(const e of S.eleves){const m=e.id;if(!m){ko.push((e.nom+' '+e.prenom).trim());continue}
   try{await EPS.addLigne(APP,m,Object.assign({},ligne(c),e.cat?{'Catégorie':e.cat}:{}));ok++}catch(x){ko.push((e.nom+' '+e.prenom).trim())}}
- save();renderList();const t=`💾 ${ok} convocation(s) enregistrée(s) dans Mes Apps EPS`+(ko.length?` · ${ko.length} élève(s) absent(s) de la liste : ${ko.slice(0,6).join(', ')}${ko.length>6?'…':''}`:'.');
+ save();renderList();const t=`💾 ${ok} convocation(s) enregistrée(s) dans MesAppsEPS Prof`+(ko.length?` · ${ko.length} élève(s) absent(s) de la liste : ${ko.slice(0,6).join(', ')}${ko.length>6?'…':''}`:'.');
  msg('msgE',t);return{ok,ko}}
 async function exportEps(){await refreshEps();linkEps();const ids=S.eleves.map(e=>e.id).filter(Boolean);
- if(!ids.length){msg('msgE','Aucun élève convoqué relié à Mes Apps EPS : rien à exporter.');return}
- try{EPS.downloadXLSX(await EPS.exportXLSX({ids,apps:[APP]}),`ConvocUNSS_${todayISO()}.xlsx`);msg('msgE',`⬇ Fichier exporté (${ids.length} élève(s)). Importez-le dans Mes Apps EPS sur un autre appareil.`)}
+ if(!ids.length){msg('msgE','Aucun élève convoqué relié à MesAppsEPS Prof : rien à exporter.');return}
+ try{EPS.downloadXLSX(await EPS.exportXLSX({ids,apps:[APP]}),`ConvocUNSS_${todayISO()}.xlsx`);msg('msgE',`⬇ Fichier exporté (${ids.length} élève(s)). Importez-le dans MesAppsEPS Prof sur un autre appareil.`)}
  catch(e){msg('msgE',"⚠ "+(e.message||e)+" Enregistrez d'abord les convocations.")}}
 async function loadEpsList(file){if(!file)return;try{const r=await EPS.importFile(file);await refreshEps();linkEps();save();renderList();
  toast(`Liste chargée : ${r.add||0} ajouté(s), ${r.upd||0} mis à jour`)}catch(e){toast(e.message||'Fichier illisible.',true)}}
 
-/* ---------- choisir dans Mes Apps EPS ---------- */
+/* ---------- choisir dans MesAppsEPS Prof ---------- */
 const PK=new Set();
-async function openPick(){await refreshEps();if(!S.epsOK||!S.eps.length){toast("Aucune liste d'élèves dans Mes Apps EPS sur cet appareil.",true);return}
+async function openPick(){await refreshEps();if(!S.epsOK||!S.eps.length){toast("Aucune liste d'élèves dans MesAppsEPS Prof sur cet appareil.",true);return}
  PK.clear();const cl=[...new Set(S.eps.map(e=>e.classe||'—'))].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}));
  $('pkC').innerHTML='<option value="">Toutes les classes</option>'+cl.map(c=>`<option>${esc(c)}</option>`).join('');$('pkS').value='';renderPick();$('pick').hidden=false}
 function pickList(){const c=$('pkC').value,q=norm($('pkS').value);
@@ -216,7 +216,7 @@ async function genPdf(){const c=cfg();if(!S.eleves.length){toast('Ajoutez au moi
  const slug=(c.act||'competition').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
  doc.save(`Convocations_UNSS_${slug}${c.dateISO?'_'+c.dateISO:''}.pdf`);
  const pages=Math.ceil(S.eleves.length/4);let t=`📄 PDF généré : ${S.eleves.length} convocation(s) sur ${pages} page(s) A4.`;
- if(c.oSave){const r=await saveEps(true);if(r)t+=` 💾 ${r.ok} enregistrée(s) dans Mes Apps EPS.`}
+ if(c.oSave){const r=await saveEps(true);if(r)t+=` 💾 ${r.ok} enregistrée(s) dans MesAppsEPS Prof.`}
  msg('msg',t);toast('PDF téléchargé')}
 
 /* ---------- événements ---------- */

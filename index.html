@@ -18,7 +18,7 @@ header img:hover{transform:rotate(-5deg) scale(1.05)}
 <header>
  <img src="icons/icon-192.png" alt="Logo ConvocUNSS" width="74" height="74">
  <div class="ht"><h1>Convoc<span class="tm">UNSS</span></h1><p>Convocations compétitions UNSS · 4 × A6 par page A4</p></div>
- <a class="back" href="https://vinztoc.github.io/Mes_Apps_EPS/" title="Retour au portail Mes Apps EPS">← Mes Apps</a>
+ <a class="back" href="https://vinztoc.github.io/Mes_Apps_EPS/" title="Retour au portail MesAppsEPS Prof">← Mes Apps</a>
 </header>
 
 <main class="lay">
@@ -56,10 +56,10 @@ header img:hover{transform:rotate(-5deg) scale(1.05)}
   <h2>👥 3. Élèves convoqués <span id="nb" class="pill">0</span></h2>
   <div class="row" style="margin-top:0">
    <label class="btn b">📁 Importer l'export UNSS<input type="file" id="fUnss" accept=".xlsx,.xls,.csv,.ods" hidden></label>
-   <button class="btn r" id="bPick">🎓 Choisir dans Mes Apps EPS</button>
+   <button class="btn r" id="bPick">🎓 Choisir dans MesAppsEPS Prof</button>
    <button class="btn r" id="bAdd">＋ Ajouter un élève</button>
   </div>
-  <p class="rgpd">Export de la liste des inscrits depuis le site UNSS (.xlsx, .xls ou .csv) : les colonnes Nom, Prénom, Classe, Catégorie et Activité sont détectées automatiquement. Les classes manquantes sont complétées depuis Mes Apps EPS.</p>
+  <p class="rgpd">Export de la liste des inscrits depuis le site UNSS (.xlsx, .xls ou .csv) : les colonnes Nom, Prénom, Classe, Catégorie et Activité sont détectées automatiquement. Les classes manquantes sont complétées depuis MesAppsEPS Prof.</p>
   <div id="liste" class="lst"></div>
   <div class="row"><button class="btn r xs" id="bSort">A→Z Trier</button><button class="btn r xs" id="bSortC">Trier par classe</button><button class="btn danger xs" id="bClr">🗑 Vider la liste</button></div>
  </section>
@@ -70,22 +70,22 @@ header img:hover{transform:rotate(-5deg) scale(1.05)}
    <label class="ck"><input type="checkbox" id="oClasse" checked> Afficher la classe et la catégorie</label>
    <label class="ck"><input type="checkbox" id="oCoupe" checked> Traits de coupe en pointillés</label>
    <label class="ck"><input type="checkbox" id="oRecap"> Ajouter une liste récapitulative (vie scolaire, appel)</label>
-   <label class="ck"><input type="checkbox" id="oSave" checked> Enregistrer les convocations dans Mes Apps EPS</label>
+   <label class="ck"><input type="checkbox" id="oSave" checked> Enregistrer les convocations dans MesAppsEPS Prof</label>
   </div>
   <button class="btn big" id="bPdf">📥 Générer et télécharger le PDF</button>
   <div id="msg" role="status"></div>
  </section>
 
  <section class="card">
-  <h2>💾 5. Mes Apps EPS</h2>
+  <h2>💾 5. MesAppsEPS Prof</h2>
   <p id="epsInfo" class="info">Recherche de la liste des élèves…</p>
   <div class="row">
-   <button class="btn b" id="bSave">💾 Enregistrer dans Mes Apps EPS</button>
+   <button class="btn b" id="bSave">💾 Enregistrer dans MesAppsEPS Prof</button>
    <button class="btn r" id="bExp">⬇ Exporter (.xlsx)</button>
    <label class="btn r">📂 Charger la liste<input type="file" id="fEps" accept=".xlsx,.csv" hidden></label>
   </div>
   <div id="msgE" role="status"></div>
-  <p class="rgpd">Chaque convocation est ajoutée à la fiche de l'élève (feuille <b>convocunss</b> : date, activité, lieu, rendez-vous). « Charger la liste » accepte le fichier .xlsx ou .csv de Mes Apps EPS si cet appareil n'a pas encore de liste. Les données restent sur cet appareil.</p>
+  <p class="rgpd">Chaque convocation est ajoutée à la fiche de l'élève (feuille <b>convocunss</b> : date, activité, lieu, rendez-vous). « Charger la liste » accepte le fichier .xlsx ou .csv de MesAppsEPS Prof si cet appareil n'a pas encore de liste. Les données restent sur cet appareil.</p>
  </section>
 </div>
 
@@ -108,7 +108,7 @@ header img:hover{transform:rotate(-5deg) scale(1.05)}
 </main>
 
 <div id="pick" class="ov" hidden><div class="fc"><button class="xb" id="pkX" aria-label="Fermer">✕</button>
- <h2>🎓 Choisir dans Mes Apps EPS</h2>
+ <h2>🎓 Choisir dans MesAppsEPS Prof</h2>
  <div class="row" style="margin-top:0"><select id="pkC"><option value="">Toutes les classes</option></select><input id="pkS" placeholder="🔍 Rechercher…"></div>
  <div class="row sm"><button class="btn r xs" id="pkAll">Tout cocher</button><button class="btn r xs" id="pkNone">Tout décocher</button><span id="pkN" class="info"></span></div>
  <div id="pkL" class="pkl"></div>
@@ -118,7 +118,7 @@ header img:hover{transform:rotate(-5deg) scale(1.05)}
 <div id="toast" role="status" aria-live="polite"></div>
 
 <footer class="foot">
- <div><a href="https://vinztoc.github.io/Mes_Apps_EPS/">Portail Mes Apps EPS</a> · <a href="https://vinztoc.github.io/Mes_Apps_EPS/confidentialite.html">Politique de confidentialité</a></div>
+ <div><a href="https://vinztoc.github.io/Mes_Apps_EPS/">Portail MesAppsEPS Prof</a> · <a href="https://vinztoc.github.io/Mes_Apps_EPS/confidentialite.html">Politique de confidentialité</a></div>
  <p>ConvocUNSS · Vincent TOCQUIN – « VinZ Neuron »</p>
 </footer>
 <p class="ver">Version <span id="ver"></span> · données stockées uniquement sur cet appareil</p>

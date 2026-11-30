@@ -7,13 +7,13 @@ Application web (PWA, utilisable hors ligne) qui génère en PDF les **convocati
 ## Fonctionnement
 1. Renseigner la compétition (activité, date, lieu, rendez-vous, retour, accompagnateur, informations).
 2. Ajouter le logo de l'établissement et celui de l'AS (le logo officiel UNSS est placé à droite du logo AS). Les logos restent mémorisés sur l'appareil.
-3. Importer l'export des inscrits du site UNSS (.xlsx, .xls, .csv) : Nom, Prénom, Classe, Catégorie et Activité sont détectés automatiquement. On peut aussi choisir les élèves dans la liste de Mes Apps EPS ou les saisir à la main.
+3. Importer l'export des inscrits du site UNSS (.xlsx, .xls, .csv) : Nom, Prénom, Classe, Catégorie et Activité sont détectés automatiquement. On peut aussi choisir les élèves dans la liste de MesAppsEPS Prof ou les saisir à la main.
 4. Générer le PDF (option : liste récapitulative pour l'appel / la vie scolaire).
 
-## Intégration à Mes Apps EPS
+## Intégration à MesAppsEPS Prof
 - `eps-core.js` est chargé : identifiant d'application **`convocunss`** (mode « lignes »).
 - Chaque convocation est ajoutée à la fiche de l'élève (`Date`, `Activité`, `Lieu`, `Rendez-vous`, `Retour`, `Catégorie`).
-- « Exporter (.xlsx) » produit un classeur au format Mes Apps EPS ; « Charger la liste » accepte le .xlsx/.csv du portail.
+- « Exporter (.xlsx) » produit un classeur au format MesAppsEPS Prof ; « Charger la liste » accepte le .xlsx/.csv du portail.
 - Les classes absentes de l'export UNSS sont complétées depuis la liste Pronote du portail.
 
 Ligne à ajouter dans `apps.json` du portail :

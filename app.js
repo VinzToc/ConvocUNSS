@@ -108,7 +108,7 @@ async function importUnss(file){if(!file)return;try{
 async function refreshEps(){try{S.eps=await EPS.all();S.epsOK=true}catch(e){S.eps=[];S.epsOK=false}renderEpsInfo()}
 function renderEpsInfo(){const el=$('epsInfo');
  if(!S.epsOK){el.textContent="⚠ MesAppsEPS Prof n'est pas accessible dans ce navigateur : utilisez l'export .xlsx.";return}
- if(!S.eps.length){el.innerHTML="Aucune liste d'élèves sur cet appareil. Importez d'abord votre fichier Pronote dans <b>MesAppsEPS Prof</b>, ou utilisez « Charger la liste ».";return}
+ if(!S.eps.length){el.innerHTML="Aucune liste d'élèves sur cet appareil. Utilisez le bouton <b>👥 Import des élèves depuis MesAppsEPS</b> du bandeau en haut de l'écran.";return}
  const lk=S.eleves.filter(e=>e.id).length,cls=new Set(S.eps.map(e=>e.classe).filter(Boolean)).size;
  el.textContent=`✅ ${S.eps.length} élèves (${cls} classes) dans MesAppsEPS Prof · ${lk} / ${S.eleves.length} convoqué(s) relié(s).`}
 function matchEps(e){if(!S.eps.length)return null;if(e.id&&S.eps.some(x=>x.id===e.id))return S.eps.find(x=>x.id===e.id);
@@ -238,7 +238,7 @@ async function init(){$('ver').textContent=typeof APP_VERSION!=='undefined'?APP_
  $('bClr').onclick=()=>{if(S.eleves.length&&confirm('Vider la liste des élèves convoqués ?')){S.eleves=[];S.pv=0;save();renderList();renderEpsInfo()}};
  $('pvPrev').onclick=()=>{S.pv=Math.max(0,S.pv-1);renderPreview()};$('pvNext').onclick=()=>{S.pv=Math.min(S.eleves.length-1,S.pv+1);renderPreview()};
  $('bPdf').onclick=()=>genPdf().catch(e=>{console.error(e);toast('Erreur pendant la génération du PDF.',true)});
- $('bSave').onclick=()=>saveEps(false);$('bExp').onclick=exportEps;$('fEps').onchange=e=>{loadEpsList(e.target.files[0]);e.target.value=''};
+ $('bSave').onclick=()=>saveEps(false);$('bExp').onclick=exportEps;
  $('bPick').onclick=openPick;$('pkX').onclick=()=>$('pick').hidden=true;$('pick').onclick=e=>{if(e.target.id==='pick')$('pick').hidden=true};
  $('pkC').onchange=renderPick;$('pkS').oninput=renderPick;
  $('pkL').onchange=e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?PK.add(id):PK.delete(id);$('pkN').textContent=PK.size+' sélectionné(s)'};

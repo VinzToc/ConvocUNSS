@@ -82,10 +82,9 @@ header img:hover{transform:rotate(-5deg) scale(1.05)}
   <div class="row">
    <button class="btn b" id="bSave">💾 Enregistrer dans MesAppsEPS Prof</button>
    <button class="btn r" id="bExp">⬇ Exporter (.xlsx)</button>
-   <label class="btn r">📂 Charger la liste<input type="file" id="fEps" accept=".xlsx,.csv" hidden></label>
   </div>
   <div id="msgE" role="status"></div>
-  <p class="rgpd">Chaque convocation est ajoutée à la fiche de l'élève (feuille <b>convocunss</b> : date, activité, lieu, rendez-vous). « Charger la liste » accepte le fichier .xlsx ou .csv de MesAppsEPS Prof si cet appareil n'a pas encore de liste. Les données restent sur cet appareil.</p>
+  <p class="rgpd">Chaque convocation est ajoutée à la fiche de l'élève (feuille <b>convocunss</b> : date, activité, lieu, rendez-vous). Si cet appareil n'a pas encore de liste, utilisez le bouton « Import des élèves depuis MesAppsEPS » du bandeau. Les données restent sur cet appareil.</p>
  </section>
 </div>
 
@@ -129,5 +128,6 @@ header img:hover{transform:rotate(-5deg) scale(1.05)}
 <script src="eps-core.js"></script>
 <script src="app.js"></script>
 <script src="nouveautes.js" defer></script>
+<script src="portail-barre.js" data-pdc="prof" defer></script>
 <script src="footer.js" data-pdc="prof" defer></script>
 </body></html>
